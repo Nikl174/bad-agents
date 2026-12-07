@@ -6,12 +6,21 @@
 ## Run containers
 
 ```bash
-#          ____ remove container when closed
-#               ________________________________________________________ mount the current directory inside of the container, (path in the container configured in the Dockerfiles)
-#                                                                        ________________ user inside has the same ID as your current user -> permissions the same
-#                                                                                         ___ as an interactive shell that does not goes into background
-podman run --rm --mount type=bind,src=./,dst=/home/nikl/agent_env,U=true --userns=keep-id -it AGENT:latest
+podman run \
+  --rm \
+  --mount type=bind,src=./,dst=/home/nikl/agent_env,U=true \
+  --userns=keep-id \
+  -it \
+  AGENT:latest
+```
+- `--rm` — remove container when closed
+- `--mount` — mount the current directory inside the container; the path inside the container is configured in the Dockerfile
+- `--userns=keep-id` — user inside has the same ID as your current user, so permissions are the same
+- `-it` — run as an interactive shell that does not go into the background
 
+**Locally run LLMs**
+
+```bash
 # without network isolation -> use all local interfaces inside of the container 
 # usefull for local inference with e.g. ollama
 # configured in the containers with http://host.containers.internal, e.g. for ollama on a server:
