@@ -3,7 +3,7 @@ FROM archlinux:base
 RUN pacman -Sy --noconfirm opencode
 
 # remove cache and unnecessary files
-RUN rm -rf /var/*
+RUN pacman -Scc --noconfirm
 
 RUN useradd -m nikl
 

@@ -5,7 +5,7 @@ RUN pacman -Syu --noconfirm npm ripgrep fd vim
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 # remove cache and unnecessary files
 RUN pacman -R --noconfirm npm
-RUN rm -rf /var/*
+RUN pacman -Scc --noconfirm
 
 RUN useradd -m nikl
 
