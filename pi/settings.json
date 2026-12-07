@@ -1,0 +1,11 @@
+{
+  "defaultProvider": "academic-cloud",
+  "defaultModel": "deepseek-v4-flash-0731",
+  "enableInstallTelemetry": false,
+  "enableAnalytics": false,
+  "retry": {
+    "enabled": true,
+    "maxRetries": 2
+  }
+}
+
