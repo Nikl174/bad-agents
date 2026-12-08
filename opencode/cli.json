@@ -1,0 +1,11 @@
+{
+  "theme": {
+    "name": "gruvbox",
+    "mode": "dark"
+  },
+  "animations": false,
+  "session": {
+    "scrollbar": true,
+    "markdown": "source"
+  }
+}
