@@ -35,6 +35,7 @@ podman run --rm --mount type=bind,src=./,dst=/home/nikl/agent_env,U=true --netwo
 ```Dockerfile
 from localhost/AGENT:latest
 
+USER root
 RUN pacman -S rust rust-analyzer
 ```
 
