@@ -5,6 +5,9 @@
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
     { "action": "shell", "resource": "tree *", "effect": "allow" },
     { "action": "shell", "resource": "rg *", "effect": "allow" },
     { "action": "shell", "resource": "find *", "effect": "allow" },
@@ -13,7 +16,7 @@
     { "action": "shell", "resource": "git show *", "effect": "allow" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git *", "effect": "deny" },
+    { "action": "shell", "resource": "git *", "effect": "ask" },
     { "action": "shell", "resource": "git push *", "effect": "deny" }
   ],
   "formatter": true,
@@ -29,8 +32,8 @@
           "modelID": "qwen3.5:9b",
           "capabilities": {
             "tools": true,
-            "input": ["text"],
-            "output": ["text"],
+            "input": ["text", "image"],
+            "output": ["text"]
           },
           "limit": {
             "context": 65536,
@@ -41,8 +44,8 @@
           "modelID": "gemma4:latest",
           "capabilities": {
             "tools": true,
-            "input": ["text"],
-            "output": ["text"],
+            "input": ["text", "image"],
+            "output": ["text"]
           },
           "limit": {
             "context": 65536,
@@ -54,14 +57,13 @@
           "capabilities": {
             "tools": true,
             "input": ["text"],
-            "output": ["text"],
+            "output": ["text"]
           },
           "limit": {
             "context": 16384,
             "output": 16384
           }
         }
-
       }
     },
     "academci-cloud": {
@@ -76,111 +78,111 @@
           "capabilities": {
             "tools": true,
             "input": ["text"],
-            "output": ["text"],
-          },
-          "deepseek-v4.1-flash-1017": {
-            "modelID": "deepseek-v4.1-flash-1017",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "eurollm-22b-instruct-2512": {
-            "modelID": "eurollm-22b-instruct-2512",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "gemma-4-31b-it": {
-            "modelID": "gemma-4-31b-it",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "glm-5.3": {
-            "modelID": "glm-5.3",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "glm-5.3-flash": {
-            "modelID": "glm-5.3-flash",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "meta-llama-3.1-8b-instruct": {
-            "modelID": "meta-llama-3.1-8b-instruct",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "mistral-large-4-1t-a52b": {
-            "modelID": "mistral-large-4-1t-a52b",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3-30b-a3b-instruct-2507": {
-            "modelID": "qwen3-30b-a3b-instruct-2507",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3-coder-next": {
-            "modelID": "qwen3-coder-next",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3-omni-30b-a3b-instruct": {
-            "modelID": "qwen3-omni-30b-a3b-instruct",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3.5-397b-a17b": {
-            "modelID": "qwen3.5-397b-a17b",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3.6-35b-a3b": {
-            "modelID": "qwen3.6-35b-a3b",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
-          },
-          "qwen3.8-27b": {
-            "modelID": "qwen3.8-27b",
-            "capabilities": {
-              "tools": true,
-              "input": ["text"],
-              "output": ["text"]
-            }
+            "output": ["text"]
+          }
+        },
+        "deepseek-v4.1-flash-1017": {
+          "modelID": "deepseek-v4.1-flash-1017",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "eurollm-22b-instruct-2512": {
+          "modelID": "eurollm-22b-instruct-2512",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "gemma-4-31b-it": {
+          "modelID": "gemma-4-31b-it",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "glm-5.3": {
+          "modelID": "glm-5.3",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "glm-5.3-flash": {
+          "modelID": "glm-5.3-flash",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "meta-llama-3.1-8b-instruct": {
+          "modelID": "meta-llama-3.1-8b-instruct",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "mistral-large-4-1t-a52b": {
+          "modelID": "mistral-large-4-1t-a52b",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3-30b-a3b-instruct-2507": {
+          "modelID": "qwen3-30b-a3b-instruct-2507",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "qwen3-coder-next": {
+          "modelID": "qwen3-coder-next",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "qwen3-omni-30b-a3b-instruct": {
+          "modelID": "qwen3-omni-30b-a3b-instruct",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3.5-397b-a17b": {
+          "modelID": "qwen3.5-397b-a17b",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3.6-35b-a3b": {
+          "modelID": "qwen3.6-35b-a3b",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3.8-27b": {
+          "modelID": "qwen3.8-27b",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
           }
         }
       }
